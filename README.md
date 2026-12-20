@@ -1,6 +1,6 @@
 # k-web-i18n
 
-K0459 · 语言协商 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0459 · 语言协商 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 4647 / HTTP Accept-Language 语言协商：按 q 权重选择精确匹配或主语言子标签回退，空/无匹配时回落默认语言。
 
@@ -11,7 +11,7 @@ RFC 4647 / HTTP Accept-Language 语言协商：按 q 权重选择精确匹配或
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_i18n;`：
 
 ```sh
-k add kense-labs/k-web-i18n --version "^0.1.0"
+k add kense-labs/k-web-i18n --version "^0.1.1"
 k lock
 k audit
 ```
