@@ -21,5 +21,14 @@ fn main() {
     // 03: isolated replay
     let r4 = web_i18n::choose_locale("en-US", "en-US,ja-JP", "ja-JP", loc);
     assert(r4.ok && r4.exact_match && loc[..] == "en-US");
+    // diagnostic coverage
+    assert(web_i18n::i18n_diagnostic(0) == "ok");
+    assert(web_i18n::i18n_diagnostic(1) == "empty_supported_or_default_locale");
+    assert(web_i18n::i18n_diagnostic(2) == "invalid_quality_value");
+    assert(web_i18n::i18n_diagnostic(99) == "unknown_i18n_error");
+    assert(web_i18n::i18n_diagnostic(-1) == "unknown_i18n_error");
+    // edge coverage
+    let r5 = web_i18n::choose_locale("en", "en,fr", "fr", loc);
+    assert(r5.ok && r5.exact_match && loc[..] == "en");
     print("E2E OK");
 }
