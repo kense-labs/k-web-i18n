@@ -1,6 +1,6 @@
 namespace web_i18n;
 import std;
-import .internal.core;
+import .internal.web_i18n_core;
 
 struct LocaleChoice {
     ok:            bool = false,
@@ -44,7 +44,7 @@ fn choose_locale(
                 let tag = accept_lang[l..semi];
                 var q: i64 = 1000;
                 if semi < r {
-                    q = core::parse_q_part(accept_lang[semi + 1..r]);
+                    q = web_i18n_core::parse_q_part(accept_lang[semi + 1..r]);
                     if q < 0 {
                         return LocaleChoice { ok: false, rc: 2, .. };
                     }
@@ -54,7 +54,7 @@ fn choose_locale(
                 } else {
                     var ms: i64 = 0;
                     var me: i64 = 0;
-                    let kind = core::match_supported(supported, tag, ms, me);
+                    let kind = web_i18n_core::match_supported(supported, tag, ms, me);
                     if kind > 0 {
                         let score = q * 2 + (if kind == 2 { 1 } else { 0 });
                         if score > best_score {

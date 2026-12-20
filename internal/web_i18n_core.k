@@ -1,4 +1,4 @@
-namespace core;
+namespace web_i18n_core;
 import std;
 
 fn lower_eq(a: const u8[:], b: const u8[:]) -> bool {
