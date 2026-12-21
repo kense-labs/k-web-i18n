@@ -10,7 +10,7 @@ struct LocaleChoice {
     exact_match:   bool = false,
 }
 
-fn i18n_diagnostic(rc: i64) -> const u8[:] {
+inline fn i18n_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_supported_or_default_locale"; }
     if rc == 2 { return "invalid_quality_value"; }
@@ -37,14 +37,14 @@ fn choose_locale(
             var l = start;
             var r = i;
             while l < r && accept_lang[l] == 32 { l += 1; }
-            while r > l && accept_lang[r - 1] == 32 { r -= 1; }
+            while r > l && r > 0 && r <= accept_lang.len && accept_lang[r - 1] == 32 { r -= 1; }
             if r > l {
                 var semi = r;
                 for j in l..r { if accept_lang[j] == 59 { semi = j; break; } }
-                let tag = accept_lang[l..semi];
+                let tag = web_i18n_core::_k_sub(accept_lang[..], l, semi);
                 var q: i64 = 1000;
                 if semi < r {
-                    q = web_i18n_core::parse_q_part(accept_lang[semi + 1..r]);
+                    q = web_i18n_core::parse_q_part(web_i18n_core::_k_sub(accept_lang[..], semi + 1, r));
                     if q < 0 {
                         return LocaleChoice { ok: false, rc: 2, .. };
                     }
@@ -75,6 +75,6 @@ fn choose_locale(
         out.append(default_loc);
         return LocaleChoice { ok: true, rc: 0, score: 0, used_fallback: true, exact_match: false };
     }
-    out.append(supported[best_s..best_e]);
+    out.append(web_i18n_core::_k_sub(supported[..], best_s, best_e));
     return LocaleChoice { ok: true, rc: 0, score: best_score, used_fallback: false, exact_match: best_exact };
 }

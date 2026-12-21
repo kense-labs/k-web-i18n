@@ -1,7 +1,12 @@
 namespace web_i18n_core;
 import std;
 
-fn lower_eq(a: const u8[:], b: const u8[:]) -> bool {
+inline fn _k_sub(b: const u8[:], a: i64, c: i64) -> const u8[:] {
+    let lo = if a < 0 { 0 } else if a > b.len { b.len } else { a };
+    let hi = if c < lo { lo } else if c > b.len { b.len } else { c };
+    return b[lo..hi];
+}
+inline fn lower_eq(a: const u8[:], b: const u8[:]) -> bool {
     if a.len != b.len { return false; }
     for i in a.len {
         var x = a[i]; var y = b[i];
@@ -12,7 +17,7 @@ fn lower_eq(a: const u8[:], b: const u8[:]) -> bool {
     return true;
 }
 
-fn primary_subtag(tag: const u8[:]) -> const u8[:] {
+inline fn primary_subtag(tag: const u8[:]) -> const u8[:] {
     for i in tag.len {
         if tag[i] == 45 { return tag[..i]; } // '-'
     }
@@ -20,13 +25,13 @@ fn primary_subtag(tag: const u8[:]) -> const u8[:] {
 }
 
 // Returns match quality: 2=exact, 1=primary fallback, 0=none
-fn match_supported(supported: const u8[:], want: const u8[:], ms: i64&, me: i64&) -> i64 {
+inline fn match_supported(supported: const u8[:], want: const u8[:], ms: i64&, me: i64&) -> i64 {
     var best_kind: i64 = 0;
     let want_p = primary_subtag(want);
     var start: i64 = 0;
     for i in 0..supported.len + 1 {
         if i == supported.len || supported[i] == 44 {
-            let cand = supported[start..i];
+            let cand = _k_sub(supported[..], start, i);
             if cand.len > 0 {
                 if lower_eq(cand, want) {
                     ms = start; me = i; return 2;
@@ -41,7 +46,7 @@ fn match_supported(supported: const u8[:], want: const u8[:], ms: i64&, me: i64&
     return best_kind;
 }
 
-fn parse_q_part(s: const u8[:]) -> i64 {
+inline fn parse_q_part(s: const u8[:]) -> i64 {
     var i: i64 = 0;
     while i < s.len && s[i] == 32 { i += 1; }
     if i + 2 > s.len || s[i] != 113 || s[i + 1] != 61 { return -1; }
